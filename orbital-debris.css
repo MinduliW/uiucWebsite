@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Space Autonomy Lab — "Crowded Orbit" explainer (orbital-debris.html)
+   Page-specific styles, layered on site.css and the Illinois Web Toolkit.
+   Colours come from the brand variables defined in site.css.
+   ========================================================================== */
+
+.od-page {
+  --od-ink: var(--sal-blue);
+  --od-live: var(--sal-industrial);
+  --od-debris: var(--sal-orange);
+  --od-debris-text: var(--sal-altgeld);
+  --od-speck: #9aa3a8;
+  --od-rule: var(--sal-rule);
+}
+
+/* ---------- Title band and orbit view ---------- */
+.sal-title .od-lede { max-width: 46rem; margin: 1rem 0 0 !important; font-size: 1.25rem !important; line-height: 1.6 !important; color: #fff; }
+.od-asof { margin: 1.25rem 0 0 !important; font-size: 0.875rem !important; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; opacity: 0.8; }
+.od-orbit {
+  --od-live: #ffffff;
+  --od-debris: var(--sal-orange);
+  --od-speck: #8fa3c0;
+  --od-line: rgba(255, 255, 255, 0.28);
+  --od-label: rgba(255, 255, 255, 0.8);
+  --od-earth: var(--sal-industrial);
+  background: var(--sal-blue);
+  color: #fff;
+}
+.od-orbit canvas { display: block; width: 100%; height: clamp(300px, 44vw, 500px); }
+.od-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 0; padding: 1rem var(--sal-side) 1.25rem; list-style: none; font-size: 0.95rem; line-height: 1.4; }
+.od-legend li { margin: 0; }
+.od-legend li::before { content: ""; display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.5rem; border-radius: 50%; background: var(--c); }
+.od-legend li.od-legend-note::before { display: none; }
+.od-legend li.od-legend-note { opacity: 0.8; }
+
+/* ---------- Prose ---------- */
+.od-prose { max-width: 46rem; }
+.od-prose p, .od-prose li { font-size: 1.125rem; line-height: 1.65; }
+.od-page sup a { padding: 0 0.1em; font-size: 0.75rem; font-weight: 700; text-decoration: none; color: var(--od-debris-text); }
+.sal-band--blue sup a { color: var(--sal-orange); }
+.od-page .sal-stats { margin-bottom: 0; }
+
+/* ---------- Figure frames ---------- */
+.od-frame { margin: 2rem 0 0; padding: 1.5rem; background: #fff; border: 1px solid var(--od-rule); border-top: 6px solid var(--sal-orange); }
+.od-frame > :first-child { margin-top: 0 !important; }
+.od-note, .od-frame figcaption { margin: 1rem 0 0 !important; max-width: 60rem; font-family: var(--il-font-sans, sans-serif); font-size: 0.95rem !important; line-height: 1.5 !important; color: var(--sal-muted); }
+.od-scroll { overflow-x: auto; }
+.od-frame svg { display: block; width: 100%; height: auto; overflow: visible; }
+.od-frame svg text { font-family: var(--il-font-sans, sans-serif); font-size: 13px; fill: var(--sal-muted); }
+.od-frame svg .od-lbl { fill: var(--od-ink); font-weight: 700; }
+
+/* ---------- Size ladder ---------- */
+.od-ladder { display: grid; gap: 1.25rem; }
+.od-rung { display: grid; grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr); gap: 0.3rem 1.25rem; align-items: center; }
+.od-rung b { font-size: 1rem; color: var(--od-ink); }
+.od-bar { height: 1.6rem; min-width: 3px; background: var(--c); }
+.od-rung small { grid-column: 2; font-size: 1rem; line-height: 1.45; color: var(--sal-muted); }
+.od-rung .od-n { margin-right: 0.4rem; font-family: var(--il-font-heading, sans-serif); font-size: 1.6rem; font-weight: 700; line-height: 1; color: var(--od-ink); }
+
+/* ---------- Controls ---------- */
+.od-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+.od-controls label { display: grid; gap: 0.3rem; font-size: 1rem; font-weight: 700; color: var(--od-ink); }
+.od-controls output { font-family: var(--il-font-heading, sans-serif); font-size: 1.6rem; font-weight: 700; line-height: 1.1; color: var(--od-ink); }
+.od-controls input[type="range"] { width: 100%; height: 1.75rem; accent-color: var(--sal-orange); }
+.od-controls input[type="range"]:focus-visible { outline: 3px solid var(--sal-orange); outline-offset: 3px; }
+.od-impact { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; align-items: start; }
+.od-impact .od-figure { margin: 0.2rem 0 0 !important; font-family: var(--il-font-heading, sans-serif); font-size: clamp(2.4rem, 6vw, 3.5rem) !important; font-weight: 700 !important; line-height: 1 !important; color: var(--od-debris-text); font-variant-numeric: tabular-nums; }
+.od-impact .od-equiv { margin: 0.3rem 0 0 !important; font-size: 1.25rem !important; line-height: 1.45 !important; }
+.od-actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; margin-top: 1.25rem; }
+.od-actions button { cursor: pointer; }
+.od-actions .od-note { margin: 0 !important; }
+
+/* ---------- Timeline ---------- */
+.od-timeline { list-style: none; max-width: 46rem; margin: 2rem 0 0; padding: 0; border-left: 3px solid var(--od-rule); }
+.od-timeline li { position: relative; margin: 0; padding: 0 0 1.5rem 1.6rem; }
+.od-timeline li::before { content: ""; position: absolute; left: -9px; top: 0.35rem; width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 3px solid var(--sal-blue); box-sizing: border-box; }
+.od-timeline li.od-hit::before { background: var(--sal-orange); border-color: var(--sal-orange); }
+.od-timeline li.od-next::before { border-style: dashed; }
+.od-timeline time { display: block; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sal-muted); }
+.od-timeline h3 { margin: 0.1rem 0 0 !important; font-size: 1.375rem !important; line-height: 1.3 !important; }
+.od-timeline p { margin: 0.3rem 0 0 !important; font-size: 1.0625rem !important; line-height: 1.55 !important; }
+
+/* ---------- One year in dots ---------- */
+.od-year { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; }
+.od-year h3 { margin: 0 0 0.5rem !important; font-size: 0.95rem !important; line-height: 1.3 !important; letter-spacing: 0.06em; text-transform: uppercase; color: var(--od-ink); }
+.od-year canvas { display: block; width: 100%; height: 150px; }
+.od-year .od-count { margin: 0.6rem 0 0 !important; font-family: var(--il-font-heading, sans-serif); font-size: 2.5rem !important; font-weight: 700 !important; line-height: 1 !important; color: var(--od-ink); }
+.od-year .od-count.od-zero { color: var(--od-debris-text); }
+.od-year p { margin: 0.3rem 0 0 !important; font-size: 1.0625rem !important; line-height: 1.45 !important; }
+
+/* ---------- Lists and sources ---------- */
+.od-list { padding-left: 1.25rem; }
+.od-list li { margin: 0.6rem 0; }
+.od-sources { max-width: 52rem; padding-left: 1.5rem; }
+.od-sources li { margin: 0.6rem 0; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+.od-sources li:target { background: #fff; outline: 3px solid var(--sal-orange); outline-offset: 4px; }
+
+@media (max-width: 600px) {
+  .od-rung { grid-template-columns: 1fr; }
+  .od-rung small { grid-column: 1; }
+  .od-frame { padding: 1rem; }
+}

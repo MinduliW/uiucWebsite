@@ -15,8 +15,15 @@ This is a static mirror of your Wix content.
 Every page (`index.html`, `about.html`, `news.html`, `people.html`, `research.html`, `teaching.html`, `publications.html`, `contact.html`) uses the [Illinois Web Toolkit v3](https://builder3.toolkit.illinois.edu/) loaded from
 `cdn.toolkit.illinois.edu` for the campus header, footer, fonts, colours, buttons and cards.
 Lab-specific layout lives in `site.css`; behaviour (rotating tagline, debris video loops) in `site.js`.
-The header and footer markup is repeated in each page, so a menu or footer change must be made in all eight files.
+The header and footer markup is repeated in each page, so a menu or footer change must be made in all nine files (the eight above plus `orbital-debris.html`).
 `styles.css` and `script.js` are only used by the older `indexold.html`.
+
+## Orbital debris explainer
+`orbital-debris.html` ("Crowded Orbit") is a long-form public explainer. It uses the same campus header and footer as the
+other pages; its own layout is in `orbital-debris.css` and its interactive parts (orbit animation, impact calculator,
+charts, toy cascade model) are in `orbital-debris.js`. It is linked from the home page debris band and from the
+"Research" column of the footer on every page, not from the main menu. The figures and their sources are listed at the
+bottom of the page and are dated November 2026; they need a manual refresh when ESA publishes a new Space Environment Report.
 
 ## Publications: automatic updates from Google Scholar
 `publications.html` is rebuilt from `data/publications.json` by `scripts/update_publications.py`.

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crowded Orbit: An Orbital Debris Explainer | Space Autonomy Lab | University of Illinois Urbana-Champaign</title>
+  <meta name="description" content="An interactive explainer on orbital debris: what is up there, why small fragments matter, how satellites dodge, and why almost nothing has been removed.">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- Illinois Web Toolkit v3: campus header/footer, fonts, colours, components -->
+  <link rel="dns-prefetch" href="//cdn.toolkit.illinois.edu">
+  <link rel="dns-prefetch" href="//cdn.brand.illinois.edu">
+  <link rel="stylesheet" href="https://cdn.toolkit.illinois.edu/3/toolkit.css">
+  <script type="module" src="https://cdn.toolkit.illinois.edu/3/toolkit.js"></script>
+
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="orbital-debris.css">
+  <script src="site.js" defer></script>
+  <script src="orbital-debris.js" defer></script>
+</head>
+<body>
+<ilw-page class="ilw-font ilw-format">
+
+<ilw-header slot="header" source="Space_Autonomy_Lab">
+  <a slot="primary-unit" href="https://aerospace.illinois.edu/">Aerospace Engineering</a>
+  <a slot="site-name" href="./">Space Autonomy Lab</a>
+  <ilw-header-menu slot="navigation">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="teaching.html">Teaching</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </ilw-header-menu>
+</ilw-header>
+
+<main class="od-page">
+
+<section class="sal-title">
+  <p class="sal-eyebrow">Explainer</p>
+  <h1>Crowded Orbit</h1>
+  <p class="od-lede">The thin shell of space just above the atmosphere now holds tens of thousands of tracked objects. Most of them are not working satellites. They are junk, moving at about eight kilometres a second, and almost nobody is taking any of it away.</p>
+  <p class="od-asof">Figures as of November 2026</p>
+</section>
+
+<section class="od-orbit" aria-label="Low Earth orbit, to scale">
+  <canvas id="odOrbit" role="img" aria-label="Animated cross-section of low Earth orbit. White dots are working satellites, orange dots are dead satellites, rocket bodies and fragments, and grey specks stand for small debris that cannot be tracked."></canvas>
+  <ul class="od-legend">
+    <li style="--c:var(--od-live)">Working satellite</li>
+    <li style="--c:var(--od-debris)">Dead satellite, rocket body or fragment</li>
+    <li style="--c:var(--od-speck)">Small debris nobody can track</li>
+    <li class="od-legend-note">Altitudes to scale. Positions simulated. About one tracked dot in four is a working satellite, as in the real catalogue.</li>
+  </ul>
+</section>
+
+<section class="sal-band" aria-label="Headline figures">
+  <div class="sal-stats">
+    <ilw-statistic theme="blue" size="medium"><span slot="stat">~40,000</span> objects tracked from the ground at the end of 2024</ilw-statistic>
+    <ilw-statistic theme="blue" size="medium"><span slot="stat">~11,000</span> of those were working satellites; the rest was debris</ilw-statistic>
+    <ilw-statistic theme="orange" size="medium"><span slot="stat">1.2 million</span> more pieces of 1&ndash;10&nbsp;cm, too small to track and big enough to destroy a satellite</ilw-statistic>
+  </div>
+  <p class="od-note">Sources: ESA Space Environment Report 2025 and ESA MASTER-8 estimates.<sup><a href="#od-ref-1" aria-label="Source 1">1</a></sup><sup><a href="#od-ref-2" aria-label="Source 2">2</a></sup></p>
+</section>
+
+<section class="sal-band sal-band--gray">
+  <p class="sal-eyebrow">01 &middot; Inventory</p>
+  <h2 class="sal-heading">Most of it is invisible</h2>
+  <div class="od-prose">
+    <p>Radars and telescopes on the ground can follow an object in low Earth orbit once it is roughly the size of a grapefruit. Everything smaller has to be estimated with statistical models. Those models say the catalogue is the tip of the pile.<sup><a href="#od-ref-2" aria-label="Source 2">2</a></sup></p>
+  </div>
+  <figure class="od-frame">
+    <div class="od-ladder">
+      <div class="od-rung" style="--c:var(--od-debris)"><b>Larger than 10 cm</b><div><div class="od-bar" style="width:0.04%"></div></div><small><span class="od-n">54,000</span> Mostly tracked. Includes about 9,300 working satellites in the model.</small></div>
+      <div class="od-rung" style="--c:var(--od-debris)"><b>1 cm to 10 cm</b><div><div class="od-bar" style="width:0.86%"></div></div><small><span class="od-n">1.2 million</span> Not tracked. Any one of them can destroy a spacecraft.</small></div>
+      <div class="od-rung" style="--c:var(--od-speck)"><b>1 mm to 1 cm</b><div><div class="od-bar" style="width:100%"></div></div><small><span class="od-n">140 million</span> Not tracked. Can puncture a tank, a radiator or a spacesuit.</small></div>
+    </div>
+    <figcaption>Bar lengths are proportional to the counts. The top bar is there; it is 1/2,600 the length of the bottom one. Source: ESA MASTER-8 model, reference population August 2024.<sup><a href="#od-ref-2" aria-label="Source 2">2</a></sup></figcaption>
+  </figure>
+</section>
+
+<section class="sal-band">
+  <p class="sal-eyebrow">02 &middot; Speed</p>
+  <h2 class="sal-heading">Why a fleck of metal matters</h2>
+  <div class="od-prose">
+    <p>Things in low orbit travel at about 7.5&nbsp;km/s. Two objects on crossing paths can meet at well over 10&nbsp;km/s, which is what happened when a working Iridium satellite and a dead Russian one collided in 2009.<sup><a href="#od-ref-3" aria-label="Source 3">3</a></sup> At that speed the energy of a hit depends far more on velocity than on size. Try it.</p>
+  </div>
+  <div class="od-frame">
+    <div class="od-controls">
+      <label for="odSize">Fragment diameter <output id="odSizeOut" for="odSize">1.0 cm</output>
+        <input id="odSize" type="range" min="0" max="100" value="50" step="1"></label>
+      <label for="odSpeed">Closing speed <output id="odSpeedOut" for="odSpeed">10 km/s</output>
+        <input id="odSpeed" type="range" min="1" max="15" value="10" step="0.5"></label>
+    </div>
+    <div class="od-impact" aria-live="polite">
+      <div><p class="sal-eyebrow">Energy on impact</p><p class="od-figure" id="odEnergy">71 kJ</p></div>
+      <div><p class="sal-eyebrow">About the same as</p><p class="od-equiv" id="odEquiv">a family car at 35 km/h, delivered to a spot smaller than a coin.</p></div>
+    </div>
+    <p class="od-note">A calculation, not a measurement: a solid aluminium sphere (2.7&nbsp;g/cm&sup3;), kinetic energy &frac12;mv&sup2;. Real fragments are irregular and often lighter. Comparisons use a 1,500&nbsp;kg car and 4.2&nbsp;MJ per kilogram of TNT.</p>
+  </div>
+</section>
+
+<section class="sal-band sal-band--gray">
+  <p class="sal-eyebrow">03 &middot; Traffic</p>
+  <h2 class="sal-heading">Satellites now swerve all day</h2>
+  <div class="od-prose">
+    <p>When trackers predict that two objects will pass too close, an operator who can steer usually does. For the largest fleet in orbit this has gone from an occasional chore to a constant one. SpaceX has to report its Starlink avoidance manoeuvres to the US regulator every six months, and the count in the latest filing is roughly four times what it was eighteen months before.<sup><a href="#od-ref-4" aria-label="Source 4">4</a></sup></p>
+  </div>
+  <figure class="od-frame">
+    <div class="od-scroll"><svg id="odDodge" viewBox="0 0 720 300" style="min-width:520px" role="img" aria-label="Bar chart of Starlink collision avoidance manoeuvres per six-month reporting period: 50,666, then 144,404, then 148,696, then 207,152."></svg></div>
+    <figcaption>Starlink collision-avoidance manoeuvres per six-month reporting period, from SpaceX filings to the FCC as reported in the press.<sup><a href="#od-ref-4" aria-label="Source 4">4</a></sup> Over the twelve months to May 2026 that is more than 355,000, or over 40 per satellite per year. Part of the rise comes from the fleet growing and from SpaceX choosing a more cautious trigger for when to move.</figcaption>
+  </figure>
+  <div class="od-prose">
+    <p>Each swerve is small and automated, and it works: a manoeuvre cuts the chance of that particular collision to around one in a million.<sup><a href="#od-ref-4" aria-label="Source 4">4</a></sup> But it only works against objects that are tracked, and only for satellites that can move. Dead satellites, spent rocket stages and fragments cannot dodge anything.</p>
+  </div>
+</section>
+
+<section class="sal-band">
+  <p class="sal-eyebrow">04 &middot; Break-ups</p>
+  <h2 class="sal-heading">Two bad days made half the mess</h2>
+  <div class="od-prose">
+    <p>In January 2007 China destroyed its own Fengyun-1C weather satellite in a missile test. In February 2009 Iridium&nbsp;33 and Cosmos&nbsp;2251 ran into each other by accident. Six years after the first event, more than 5,500 fragments from the two had been catalogued, and together they made up about half of everything tracked below 1,000&nbsp;km.<sup><a href="#od-ref-5" aria-label="Source 5">5</a></sup></p>
+    <p>Break-ups keep happening, mostly when leftover fuel or batteries in old hardware explode. ESA counted several major fragmentations in 2024 alone.<sup><a href="#od-ref-1" aria-label="Source 1">1</a></sup> Debris can also strike debris: in August 2023 an untracked object hit an old rocket adapter that Europe had picked as the target of its first clean-up mission, and knocked new fragments off it.<sup><a href="#od-ref-7" aria-label="Source 7">7</a></sup></p>
+  </div>
+</section>
+
+<section class="sal-band sal-band--gray">
+  <p class="sal-eyebrow">05 &middot; Feedback</p>
+  <h2 class="sal-heading">The part that feeds itself</h2>
+  <div class="od-prose">
+    <p>A collision makes fragments. More fragments make collisions more likely. Past some density the process sustains itself, and a band of altitudes fills with shrapnel faster than air drag can clear it. This is the Kessler syndrome, named after the NASA scientist who described it in 1978. ESA's 2026 report says the debris population would keep growing even if every launch stopped today.<sup><a href="#od-ref-6" aria-label="Source 6">6</a></sup></p>
+    <p>The model below is a toy. It tracks three numbers and a handful of made-up rates, tuned only so that today looks roughly like today. It is useful for one thing: seeing which levers matter.</p>
+  </div>
+  <div class="od-frame">
+    <div class="od-controls">
+      <label for="odLaunch">Satellites launched per year <output id="odLaunchOut" for="odLaunch">4,000</output>
+        <input id="odLaunch" type="range" min="0" max="10000" step="250" value="4000"></label>
+      <label for="odComply">Dead satellites disposed of properly <output id="odComplyOut" for="odComply">90%</output>
+        <input id="odComply" type="range" min="0" max="100" step="1" value="90"></label>
+      <label for="odRemove">Large derelicts removed per year <output id="odRemoveOut" for="odRemove">0</output>
+        <input id="odRemove" type="range" min="0" max="100" step="1" value="0"></label>
+    </div>
+    <div class="od-scroll"><svg id="odSim" viewBox="0 0 720 330" style="min-width:520px" role="img" aria-label="Line chart from a toy model projecting working satellites, derelict objects and fragments over one hundred years."></svg></div>
+    <div class="od-actions">
+      <button id="odPlay" type="button" class="ilw-button">Play the century</button>
+      <button id="odReset" type="button" class="ilw-button ilw-theme-white">Reset</button>
+      <p class="od-note" id="odSimOut" aria-live="polite"></p>
+    </div>
+    <p class="od-note">Illustration only, not a forecast. Assumptions: 5-year satellite life; derelicts decay over about 120 years and fragments over about 60; a collision rate proportional to the number of uncontrolled large objects times everything else; 1,500 trackable fragments per collision; a few explosions a year. Real studies model thousands of orbits individually.</p>
+  </div>
+</section>
+
+<section class="sal-band">
+  <p class="sal-eyebrow">06 &middot; Diagnosis</p>
+  <h2 class="sal-heading">A single number for how bad</h2>
+  <div class="od-prose">
+    <p>In 2025 ESA started publishing a Space Environment Health Index. It projects the long-term effect of everything now in orbit and of how operators currently behave, and divides by the level a 2014 international benchmark treated as tolerable. A score of 1 means &ldquo;at the limit&rdquo;. The first published score was about 4. A year later it was about 50.<sup><a href="#od-ref-6" aria-label="Source 6">6</a></sup></p>
+  </div>
+  <figure class="od-frame">
+    <svg id="odHealth" viewBox="0 0 720 150" role="img" aria-label="Three bars: tolerable limit 1, 2025 report about 4, 2026 report about 50."></svg>
+    <figcaption>ESA Space Environment Health Index. Higher is worse. The 2026 figure also reflects a change in how far ahead the projection looks (100 years, down from 200), so the two years are not a like-for-like comparison of the sky itself.<sup><a href="#od-ref-6" aria-label="Source 6">6</a></sup></figcaption>
+  </figure>
+</section>
+
+<section class="sal-band sal-band--gray">
+  <p class="sal-eyebrow">07 &middot; Clean-up</p>
+  <h2 class="sal-heading">Nobody has taken anything big away yet</h2>
+  <div class="od-prose">
+    <p>Missions have netted a test cube, grabbed their own companion with a magnet, and flown to within 15 metres of a real dead rocket stage. As of late 2026, no large piece of old debris has been captured and brought down from low Earth orbit.<sup><a href="#od-ref-7" aria-label="Source 7">7</a></sup></p>
+  </div>
+  <ol class="od-timeline">
+    <li><time>2018&ndash;19</time><h3>RemoveDEBRIS</h3><p>A British-led craft released from the space station nets a small cube it brought along and fires a harpoon into its own target panel.</p></li>
+    <li><time>2021</time><h3>ELSA-d</h3><p>Astroscale's servicer lets go of a companion satellite and catches it again with a magnet. Thruster failures cut the later tests short.</p></li>
+    <li><time>January 2022</time><h3>Shijian-21</h3><p>A Chinese satellite tows a dead navigation satellite to a higher &ldquo;graveyard&rdquo; orbit. Moved, not removed, and far above low Earth orbit.</p></li>
+    <li class="od-hit"><time>August 2023</time><h3>The target gets hit</h3><p>An untracked object strikes the Vespa adapter that ClearSpace-1 was built to collect. The mission is later re-aimed at a small ESA satellite, PROBA-1.</p></li>
+    <li><time>2024</time><h3>ADRAS-J</h3><p>Launched from New Zealand, it inspects a three-tonne Japanese rocket stage and closes to about 15 metres before its safety system backs it away.</p></li>
+    <li class="od-next"><time>Planned &middot; Japan's fiscal 2027</time><h3>ADRAS-J2</h3><p>Return to the same stage, take hold of it with a robotic arm and bring it down. If it works, this is the first.<sup><a href="#od-ref-8" aria-label="Source 8">8</a></sup></p></li>
+    <li class="od-next"><time>Planned &middot; 2029</time><h3>ClearSpace-1 and a UK mission</h3><p>Europe's delayed mission, and a newly contracted British one meant to remove two defunct UK satellites.<sup><a href="#od-ref-7" aria-label="Source 7">7</a></sup></p></li>
+  </ol>
+</section>
+
+<section class="sal-band">
+  <p class="sal-eyebrow">08 &middot; Pace</p>
+  <h2 class="sal-heading">One year, in dots</h2>
+  <div class="od-prose">
+    <p>Set the clean-up record beside the launch rate. ESA counted more than 300 launches in 2025, carrying over 4,000 new satellites. On average more than three intact satellites or rocket bodies fell back into the atmosphere every day, which is the system working as designed for low orbits.<sup><a href="#od-ref-6" aria-label="Source 6">6</a></sup></p>
+  </div>
+  <div class="od-frame">
+    <div class="od-year">
+      <div><h3>Went up in 2025</h3><canvas class="od-dots" data-n="4000" data-colour="--od-live" aria-hidden="true"></canvas><p class="od-count">4,000+</p><p>new satellites, about eleven a day.</p></div>
+      <div><h3>Came down on their own</h3><canvas class="od-dots" data-n="1100" data-colour="--od-speck" aria-hidden="true"></canvas><p class="od-count">1,100+</p><p>intact objects re-entered, if the rate of three a day held all year.</p></div>
+      <div><h3>Removed by a clean-up mission</h3><canvas class="od-dots" data-n="0" data-colour="--od-debris" aria-hidden="true"></canvas><p class="od-count od-zero">0</p><p>in 2025, and in every year before it.</p></div>
+    </div>
+    <p class="od-note">One dot per object. The re-entry total is our arithmetic from ESA's daily average, not a figure ESA published.</p>
+  </div>
+</section>
+
+<section class="sal-band sal-band--gray">
+  <p class="sal-eyebrow">09 &middot; Prevention</p>
+  <h2 class="sal-heading">The cheap fix is not leaving it there</h2>
+  <div class="od-prose">
+    <p>Removal will be needed for the big derelicts already in orbit. ESA now says so plainly.<sup><a href="#od-ref-6" aria-label="Source 6">6</a></sup> But every study of the economics points the same way: it costs far less to bring a satellite down at the end of its life than to send a second spacecraft to fetch it later.</p>
+    <ul class="od-list">
+      <li><strong>Come down quickly.</strong> The old guideline allowed 25 years in orbit after a mission ends. ESA's own standard and US licensing rules have moved to five. NASA's economists found that going faster than 25 years is a cost-effective way to cut risk.<sup><a href="#od-ref-9" aria-label="Source 9">9</a></sup></li>
+      <li><strong>Leave nothing that can explode.</strong> Venting leftover fuel and discharging batteries removes the most common cause of break-ups.<sup><a href="#od-ref-1" aria-label="Source 1">1</a></sup></li>
+      <li><strong>Track more, and share it.</strong> Operators cannot dodge what they cannot see, or what another operator reports badly.</li>
+      <li><strong>Then remove the worst.</strong> The same NASA work found that removal can pay for itself as well as tracking and prevention do, if it targets the objects that carry the most risk.<sup><a href="#od-ref-9" aria-label="Source 9">9</a></sup></li>
+    </ul>
+    <p>Low orbits do clean themselves, slowly. Below about 500&nbsp;km, thin air drags dead objects down within years, which is one reason the big constellations have been moving lower. Higher up, at 800&nbsp;km and beyond, debris stays for centuries. That is where the old rocket stages are, and where the waiting costs most.</p>
+  </div>
+</section>
+
+<section class="sal-band sal-band--blue">
+  <p class="sal-eyebrow">Where the lab comes in</p>
+  <h2 class="sal-heading">Removal needs spacecraft that can approach safely on their own</h2>
+  <div class="od-prose">
+    <p>Catching a tumbling, uncooperative object means planning the trip to it, flying the last few hundred metres without a collision, and doing both with limited fuel and imperfect knowledge. The Space Autonomy Lab works on the guidance, trajectory design and autonomy that make such missions possible.</p>
+  </div>
+  <ul class="ilw-buttons">
+    <li><a class="ilw-theme-orange-solid" href="research.html">See our research</a></li>
+    <li><a class="ilw-theme-white" href="about.html">About the lab</a></li>
+  </ul>
+</section>
+
+<section class="sal-band">
+  <h2 id="od-sources">Sources</h2>
+  <ol class="od-sources">
+    <li id="od-ref-1">ESA Space Debris Office, <a href="https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2025">Space Environment Report 2025</a> (data to end of 2024).</li>
+    <li id="od-ref-2">ESA, <a href="https://sdup.esoc.esa.int/discosweb/statistics/">Space Environment Statistics</a>: MASTER-8 population estimates, reference date August 2024.</li>
+    <li id="od-ref-3">D. Wright, Union of Concerned Scientists, <a href="https://ucs.org/sites/default/files/2019-10/SatelliteCollision-2-12-09.pdf">Colliding Satellites: Consequences and Implications</a>, 2009.</li>
+    <li id="od-ref-4">Space.com, <a href="https://space.com/space-exploration/satellites/every-spacex-starlink-satellite-has-to-dodge-a-collision-almost-weekly-and-experts-fear-the-worst">report on SpaceX's FCC filing for December 2025 to May 2026</a>; Advanced Television, <a href="https://www.advanced-television.com/2025/07/30/starlink-explains-real-risks-of-orbital-collision/">report on the filing to May 2025</a>.</li>
+    <li id="od-ref-5">J.-C. Liou, NASA, <a href="https://ntrs.nasa.gov/citations/20150003820">An Analysis of the FY-1C, Iridium 33, and Cosmos 2251 Fragments</a>, 2013.</li>
+    <li id="od-ref-6">ESA Space Debris Office, <a href="https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2026">Space Environment Report 2026</a> (data to end of 2025); ESA, <a href="https://www.esa.int/Space_Safety/Space_Debris/Sounding_the_alarm_ESA_introduces_space_environment_health_index">introduction of the health index</a>, October 2025.</li>
+    <li id="od-ref-7">KeepTrack, <a href="https://keeptrack.space/deep-dive/active-debris-removal-scorecard">Active debris removal scorecard</a>, 2026; ClearSpace, <a href="https://clearspace.today/news">news</a>.</li>
+    <li id="od-ref-8">Astroscale, <a href="https://astroscale.com/en/news/astroscale-japan-selects-isar-aerospace-to-launch-adras-j2">Astroscale Japan selects Isar Aerospace to launch ADRAS-J2</a>, September 2026.</li>
+    <li id="od-ref-9">NASA Office of Technology, Policy, and Strategy, <a href="https://ntrs.nasa.gov/citations/20240003484">Cost and Benefit Analysis of Mitigating, Tracking, and Remediating Orbital Debris</a>, 2024.</li>
+  </ol>
+  <p class="od-note">Counts are rounded and change month to month. The orbit animation, the impact calculator and the cascade model are illustrations built for this page.</p>
+</section>
+
+</main>
+
+<ilw-footer slot="footer" source="Space_Autonomy_Lab">
+  <p slot="primary-unit"><a href="https://aerospace.illinois.edu/">Aerospace Engineering</a></p>
+  <p slot="site-name"><a href="./">Space Autonomy Lab</a></p>
+  <address slot="address">
+    <p>The Grainger College of Engineering<br>University of Illinois Urbana-Champaign</p>
+    <p>Email: <a href="mailto:minduli@illinois.edu">minduli@illinois.edu</a></p>
+  </address>
+  <nav slot="social" aria-label="Social media">
+    <ul>
+      <li><a href="https://www.linkedin.com/in/minduliwijayatunga"><ilw-icon alt="LinkedIn" icon="linkedin" size="44px"></ilw-icon></a></li>
+      <li><a href="https://github.com/MinduliW"><ilw-icon alt="GitHub" icon="github" size="44px"></ilw-icon></a></li>
+    </ul>
+  </nav>
+  <ilw-grid theme="gray" innerwidth="200px">
+    <nav class="ilw-footer-menu" aria-labelledby="footer-menu-lab">
+      <h2 id="footer-menu-lab">The Lab</h2>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <nav class="ilw-footer-menu" aria-labelledby="footer-menu-research">
+      <h2 id="footer-menu-research">Research</h2>
+      <ul>
+        <li><a href="research.html">Projects</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="orbital-debris.html">Orbital Debris Explainer</a></li>
+        <li><a href="https://scholar.google.com/citations?user=sFVzZk4AAAAJ&hl=en&oi=ao">Google Scholar</a></li>
+      </ul>
+    </nav>
+  </ilw-grid>
+</ilw-footer>
+
+</ilw-page>
+</body>
+</html>
